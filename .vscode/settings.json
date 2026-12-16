@@ -1,0 +1,29 @@
+// ---------------------------------------------------------------
+// VS Code settings for this repo (shared with anyone who clones it)
+// indentation comes from .editorconfig; these cover what it can't
+// ---------------------------------------------------------------
+{
+    // always end files with a newline and strip trailing spaces on save
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+
+    // markdown uses two trailing spaces as a line break, so keep them
+    "[markdown]":
+    {
+        "files.trimTrailingWhitespace": false
+    },
+
+    // ESLint and Stylelint fix formatting on save; VS Code's own formatters stay off
+    // so a globally installed formatter (like Prettier) can't fight the lint rules
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave":
+    {
+        "source.fixAll.eslint": "explicit",
+        "source.fixAll.stylelint": "explicit"
+    },
+    "stylelint.validate": ["css"],
+
+    // use the project's TypeScript 6.0.3 so editor errors match npm run typecheck
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "typescript.enablePromptUseWorkspaceTsdk": true
+}

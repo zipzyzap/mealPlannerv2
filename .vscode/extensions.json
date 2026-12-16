@@ -1,0 +1,16 @@
+// ---------------------------------------------------------------
+// extensions VS Code suggests to anyone who opens this repo
+// ---------------------------------------------------------------
+{
+    "recommendations":
+    [
+        // lints TypeScript and fixes it on save (eslint.config.js)
+        "dbaeumer.vscode-eslint",
+
+        // applies .editorconfig (indentation, line endings)
+        "editorconfig.editorconfig",
+
+        // lints the CSS file and fixes it on save (stylelint.config.js)
+        "stylelint.vscode-stylelint"
+    ]
+}
