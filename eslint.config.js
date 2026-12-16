@@ -65,6 +65,14 @@ export default defineConfig(
         },
     },
 
+    // test files: a two-call assertion like expect(x).toBe(y) may stay on one line
+    {
+        files: ['**/*.test.ts'],
+        rules: {
+            '@stylistic/newline-per-chained-call': ['error', { ignoreChainWithDepth: 2 }],
+        },
+    },
+
     // every function, method, class and top-level declaration needs a /** */ comment with text
     {
         plugins: { jsdoc },
