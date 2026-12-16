@@ -1,0 +1,10 @@
+{
+    "name": "@mealplannerv2/shared",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Zod schemas and types shared by the server and web app. Imported by relative path, not by package name.",
+    "type": "module",
+    "scripts": {
+        "typecheck": "tsc --noEmit -p tsconfig.json"
+    }
+}

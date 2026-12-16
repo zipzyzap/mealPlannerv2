@@ -1,0 +1,42 @@
+// ---------------------------------------------------------------
+// shared TypeScript settings for every workspace
+// tsc only type-checks: Node strips types at runtime, Vite compiles the web app
+// ---------------------------------------------------------------
+{
+    "compilerOptions":
+    {
+        // check only; tsc never writes .js files
+        "noEmit": true,
+
+        // language level: Node 24 and current browsers support ES2024
+        "target": "es2024",
+        "lib": ["es2024"],
+
+        // module rules match how Node loads files (the web workspace overrides these for Vite)
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+
+        // allow imports ending in .ts, which Node's type stripping requires
+        "rewriteRelativeImportExtensions": true,
+
+        // block TypeScript features Node can't strip (enum, namespace, parameter properties)
+        "erasableSyntaxOnly": true,
+
+        // require "import type" for type-only imports, so stripping removes them cleanly
+        "verbatimModuleSyntax": true,
+
+        // treat every file as a standalone module, the way Node and Vite handle them
+        "isolatedModules": true,
+
+        // strict checking, plus two extra checks that catch common bugs
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "noFallthroughCasesInSwitch": true,
+
+        // global type packages are opted into per workspace (server: node, web: vite/client)
+        "types": [],
+
+        // skip checking the type files inside node_modules
+        "skipLibCheck": true
+    }
+}

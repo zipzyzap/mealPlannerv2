@@ -1,0 +1,12 @@
+{
+    "name": "@mealplannerv2/server",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Hono API server. Runs TypeScript directly with Node's built-in type stripping.",
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch --env-file-if-exists=../.env src/index.ts",
+        "start": "node src/index.ts",
+        "typecheck": "tsc --noEmit -p tsconfig.json"
+    }
+}

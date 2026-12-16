@@ -1,0 +1,19 @@
+// ---------------------------------------------------------------
+// TypeScript settings for files at the repo root:
+// the e2e tests and the Vitest and Playwright config files.
+// server/, web/ and shared/ each have their own tsconfig.json.
+// ---------------------------------------------------------------
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions":
+    {
+        // these files run in Node, so they get Node's global types
+        "types": ["node"]
+    },
+    "include":
+    [
+        "e2e/**/*.ts",
+        "vitest.config.ts",
+        "playwright.config.ts"
+    ]
+}

@@ -1,0 +1,12 @@
+// ---------------------------------------------------------------
+// TypeScript settings for shared/: the schemas used by both the
+// server and the web app. No Node or browser types are loaded, so
+// shared code can only use plain JavaScript that runs in both places.
+// ---------------------------------------------------------------
+{
+    "extends": "../tsconfig.base.json",
+    "include":
+    [
+        "src/**/*.ts"
+    ]
+}

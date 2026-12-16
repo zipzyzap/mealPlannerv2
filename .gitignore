@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------
+# Dependencies (every workspace: root, server, web, shared)
+# ---------------------------------------------------------------
+node_modules/
+
+# ---------------------------------------------------------------
+# Secrets
+# .env holds API keys and household settings; never committed.
+# .env.example is the committed template with blank values.
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------
+# Database and app data
+# /data/ is created by the server at startup.
+# The patterns below catch stray SQLite files anywhere else.
+# ---------------------------------------------------------------
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# ---------------------------------------------------------------
+# Build output (web only; the server runs .ts directly)
+# ---------------------------------------------------------------
+dist/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------
+# Test output (Vitest coverage, Playwright reports)
+# ---------------------------------------------------------------
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# ---------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------
+*.log
+npm-debug.log*
+
+# ---------------------------------------------------------------
+# Editors and OS
+# Shared VS Code settings and recommended extensions are committed
+# so anyone who clones the repo gets the same lint/format behavior.
+# ---------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

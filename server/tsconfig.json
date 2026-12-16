@@ -1,0 +1,16 @@
+// ---------------------------------------------------------------
+// TypeScript settings for server/: the Hono API, run directly by
+// Node with type stripping. Node's global types are loaded here only.
+// ---------------------------------------------------------------
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions":
+    {
+        // the server runs in Node, so it gets Node's global types
+        "types": ["node"]
+    },
+    "include":
+    [
+        "src/**/*.ts"
+    ]
+}

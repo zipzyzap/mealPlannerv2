@@ -1,0 +1,30 @@
+// ---------------------------------------------------------------
+// TypeScript settings for web/: the React app, compiled by Vite.
+// Node types are loaded only so the typed API client can read the
+// server's route types; ESLint blocks Node-only code in web/src.
+// ---------------------------------------------------------------
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions":
+    {
+        // browser APIs on top of the base language level
+        "lib": ["es2024", "dom"],
+
+        // module rules match how Vite bundles files, replacing the base's Node rules
+        "module": "esnext",
+        "moduleResolution": "bundler",
+
+        // React's automatic JSX transform: no "import React" needed in each file
+        "jsx": "react-jsx",
+
+        // vite/client: types for Vite features (import.meta.env, CSS imports)
+        // node: only because the API client imports the server's route types
+        "types": ["vite/client", "node"]
+    },
+    "include":
+    [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "vite.config.ts"
+    ]
+}

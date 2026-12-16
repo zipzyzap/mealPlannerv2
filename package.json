@@ -1,0 +1,31 @@
+{
+    "name": "mealplannerv2",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Self-hosted meal planner: recipes, pantry, 4-day plans, grocery lists, optional AI.",
+    "type": "module",
+    "engines": {
+        "node": ">=24.15.0"
+    },
+    "workspaces": [
+        "shared",
+        "server",
+        "web"
+    ],
+    "scripts": {
+        "dev": "concurrently --kill-others-on-fail --names server,web --prefix-colors blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+        "build": "npm run build -w web",
+        "start": "npm run start -w server",
+        "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck --workspaces --if-present",
+        "lint": "eslint . && stylelint \"web/src/**/*.css\"",
+        "lint:fix": "eslint . --fix && stylelint \"web/src/**/*.css\" --fix",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:e2e": "playwright test",
+        "check": "npm run lint && npm run typecheck && npm run test"
+    },
+    "devDependencies": {
+        "@types/node": "24.19.5",
+        "typescript": "6.0.3"
+    }
+}

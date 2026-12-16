@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------
+# EditorConfig: formatting basics shared by every editor
+# https://editorconfig.org
+# ---------------------------------------------------------------
+root = true
+
+# Defaults for every file: 4-space indents (the Tab key inserts 4 spaces)
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Markdown: two trailing spaces mean a line break, so keep them
+[*.md]
+trim_trailing_whitespace = false
