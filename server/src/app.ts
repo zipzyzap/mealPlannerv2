@@ -9,6 +9,7 @@ import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { secureHeaders } from 'hono/secure-headers';
 import { healthRoutes } from './health/routes.ts';
+import { settingsRoutes } from './settings/routes.ts';
 
 /** the built web app (npm run build), served by this server in production */
 export const WEB_DIST_DIR = resolve(import.meta.dirname, '../../web/dist');
@@ -18,7 +19,8 @@ export function createApi(db: DatabaseSync)
 {
     return new Hono()
         .basePath('/api')
-        .route('/health', healthRoutes(db));
+        .route('/health', healthRoutes(db))
+        .route('/settings', settingsRoutes(db));
 }
 
 /** the API's shape, imported (types only) by the web app's typed client */
@@ -49,7 +51,11 @@ export function createApp(db: DatabaseSync, webDir?: string): Hono
     {
         if (error instanceof HTTPException)
         {
-            return error.getResponse();
+            // an error that carries its own response sends it unchanged; the rest answer in JSON,
+            // like a malformed request body, which Hono would otherwise answer in plain text
+            return error.res === undefined
+                ? c.json({ error: error.message }, error.status)
+                : error.getResponse();
         }
 
         console.error(error);
