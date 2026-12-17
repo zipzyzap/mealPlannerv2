@@ -1,6 +1,8 @@
-import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { loadConfig } from './config.ts';
+import { writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { makeTempDir } from '../testing/tempDir.ts';
+import { loadConfig, loadEnvFileIfPresent } from './config.ts';
 
 /** the repo root, worked out the same way config.ts does */
 const REPO_ROOT = resolve(import.meta.dirname, '../../..');
@@ -39,5 +41,30 @@ describe('loadConfig', () =>
     {
         expect(() => loadConfig({ PORT: '70000' })).toThrow(/PORT/);
         expect(() => loadConfig({ PORT: 'abc' })).toThrow(/PORT/);
+    });
+});
+
+describe('loadEnvFileIfPresent', () =>
+{
+    afterEach(() =>
+    {
+        // put back any environment variables the test changed
+        vi.unstubAllEnvs();
+    });
+
+    it('loads values from the file but never overwrites ones already set', () =>
+    {
+        vi.stubEnv('PORT', '1111');
+        vi.stubEnv('MEALPLANNER_TEST_HOST', undefined);
+        const path = join(makeTempDir(), '.env');
+        writeFileSync(path, 'PORT=2222\nMEALPLANNER_TEST_HOST=0.0.0.0\n');
+        loadEnvFileIfPresent(path);
+        expect(process.env.PORT).toBe('1111');
+        expect(process.env.MEALPLANNER_TEST_HOST).toBe('0.0.0.0');
+    });
+
+    it('does nothing when the file does not exist', () =>
+    {
+        expect(() => loadEnvFileIfPresent(join(makeTempDir(), '.env'))).not.toThrow();
     });
 });

@@ -1,11 +1,24 @@
 // ---------------------------------------------------------------
 // server settings: read from environment variables and validated once at startup
 // ---------------------------------------------------------------
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import * as z from 'zod';
 
 /** the repo root, so a relative data folder doesn't depend on where the server was started */
 const REPO_ROOT = resolve(import.meta.dirname, '../../..');
+
+/** the optional .env file at the repo root (see .env.example) */
+const ENV_FILE = resolve(REPO_ROOT, '.env');
+
+/** load a .env file into the environment if it exists; values already set (by Docker or the test runner) win */
+export function loadEnvFileIfPresent(path: string = ENV_FILE): void
+{
+    if (existsSync(path))
+    {
+        process.loadEnvFile(path);
+    }
+}
 
 /** treat a blank value (PORT=) the same as a missing one, so the default applies */
 function blankAsMissing(value: unknown): unknown
