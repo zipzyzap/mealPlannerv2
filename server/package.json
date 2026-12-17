@@ -8,5 +8,8 @@
         "dev": "node --watch --env-file-if-exists=../.env src/index.ts",
         "start": "node src/index.ts",
         "typecheck": "tsc --noEmit -p tsconfig.json"
+    },
+    "dependencies": {
+        "zod": "4.6.7"
     }
 }
